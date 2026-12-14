@@ -31,4 +31,6 @@ A publicação no GitHub Pages é automática a cada push na `main` (`.github/wo
 
 ## Créditos
 
-Fontes (Vorn, Kiltier e Artlab) licenciadas pela Envato para o autor; os arquivos em `public/fonts` são subconjuntos para uso neste site.
+As fontes **Vorn**, **Kiltier** e **Artlab** são licenciadas pela Envato para o autor. Os arquivos em `public/fonts` são subconjuntos (só as letras que o site usa) e existem apenas para o funcionamento deste site.
+
+**Não reutilize, redistribua nem baixe essas fontes para outros projetos.** Para usá-las, adquira a licença na Envato.
