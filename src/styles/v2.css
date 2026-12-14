@@ -1,0 +1,286 @@
+/* ---------- Componentes da v2 (revisão 1, no ritmo do site de referência) ----------
+   Botão dourado "Ingresso", botão quadrado do menu e o painel, card com aba de pasta,
+   linhas de contorno no fundo e texto só para leitores de tela. */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Botão dourado: cheio, em caixa alta na grotesca dos títulos. O único botão cheio da página. */
+.btn--gold {
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 8px;
+  background: var(--gold);
+  color: var(--on-gold);
+  font-family: var(--font-title);
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.btn--gold:hover { background: color-mix(in oklab, var(--gold) 84%, white); }
+/* Topo sobre o dourado ("A noite" e o dress code): logo e menu já ficam em tinta (como no claro);
+   o "Ingresso" vira tinta com texto dourado, senão some no fundo. */
+html[data-header='gold'] .topbar__cta { background: var(--ink); color: var(--gold); }
+html[data-header='gold'] .topbar__cta:hover { background: var(--graphite-2); }
+.btn__icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Botão quadrado do menu: contorno sobre o claro, cheio sobre o escuro (as cores vêm do topo). */
+.menu-btn {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 2px solid var(--tb-line);
+  border-radius: 10px;
+  background: var(--tb-fill);
+  color: var(--tb-icon);
+  transition: background-color 300ms ease, border-color 300ms ease, color 300ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.menu-btn:active { transform: scale(0.96); }
+/* Duas linhas curtas desencontradas; abertas, viram um X. */
+.menu-btn__icon { position: relative; width: 20px; height: 12px; }
+.menu-btn__icon > span {
+  position: absolute;
+  left: 0;
+  width: 13px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  transition: transform 320ms var(--ease-out), width 320ms var(--ease-out);
+}
+.menu-btn__icon > span:first-child { top: 2px; transform: translateX(7px); }
+.menu-btn__icon > span:last-child { bottom: 2px; }
+.menu-btn[aria-expanded='true'] .menu-btn__icon > span { width: 20px; }
+.menu-btn[aria-expanded='true'] .menu-btn__icon > span:first-child { transform: translateY(3px) rotate(45deg); }
+.menu-btn[aria-expanded='true'] .menu-btn__icon > span:last-child { transform: translateY(-3px) rotate(-45deg); }
+
+/* Painel do menu: cai do botão, preso ao canto direito. */
+.menu {
+  --focus: var(--gold); /* o painel é sempre escuro: o anel de foco não herda a tinta do topo claro */
+  position: absolute;
+  top: calc(100% - 6px);
+  right: var(--m);
+  width: min(380px, calc(100vw - 2 * var(--m)));
+  display: grid;
+  gap: 28px;
+  padding: 12px 24px 24px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--cream);
+  box-shadow: 0 24px 60px rgb(13 12 10 / 0.28);
+  transform-origin: top right;
+  transition:
+    opacity 200ms ease,
+    transform 360ms var(--ease-out),
+    display 360ms allow-discrete;
+}
+.menu[hidden] { display: none; opacity: 0; transform: translateY(-8px) scale(0.98); pointer-events: none; }
+@starting-style {
+  .menu { opacity: 0; transform: translateY(-8px) scale(0.98); }
+}
+.menu__list li + li { border-top: 1px solid rgb(244 240 230 / 0.12); }
+.menu__link {
+  display: block;
+  padding: 14px 0 12px;
+  font-family: var(--font-title);
+  font-size: 30px;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color var(--dur-fast) ease, transform var(--dur) var(--ease-out);
+}
+.menu__link:hover { color: var(--gold); transform: translateX(4px); }
+.menu__foot { display: grid; gap: 14px; }
+.menu__when { color: var(--cream-soft); font-size: var(--fs-small); }
+/* Som (desligado por padrão): uma chave no rodapé do menu; o topo fica só com logo, Ingresso e menu. */
+.menu__sound {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  border-block: 1px solid rgb(244 240 230 / 0.12);
+  background: none;
+  color: var(--cream);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  -webkit-tap-highlight-color: transparent;
+}
+.menu__switch {
+  position: relative;
+  width: 40px;
+  height: 24px;
+  border-radius: var(--r-pill);
+  background: var(--graphite-2);
+  transition: background-color var(--dur-fast) ease;
+}
+.menu__switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--cream-soft);
+  transition: transform 260ms var(--ease-out), background-color var(--dur-fast) ease;
+}
+.menu__sound:active .menu__switch::after { scale: 0.9; }
+.menu__sound[aria-pressed='true'] .menu__switch { background: var(--gold); }
+.menu__sound[aria-pressed='true'] .menu__switch::after { transform: translateX(16px); background: var(--on-gold); }
+
+/* Card com aba de pasta: a etiqueta fica no recorte da esquerda, a aba sobe à direita. */
+.folder {
+  --tab: 18px;
+  position: relative;
+  width: min(256px, 100%);
+  padding-top: var(--tab);
+}
+.folder__tab {
+  position: absolute;
+  top: 0;
+  left: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: calc(var(--tab) + 2px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.folder__body {
+  display: grid;
+  gap: 10px;
+  margin-top: calc(-1 * var(--tab));
+  padding: calc(var(--tab) + 16px) 18px 16px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--cream);
+  clip-path: polygon(0 var(--tab), 46% var(--tab), calc(46% + var(--tab)) 0, 100% 0, 100% 100%, 0 100%);
+}
+.folder__when {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.3em;
+  font-family: var(--font-title);
+  font-size: 26px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.folder__time { color: var(--gold); }
+.folder__where {
+  padding-top: 10px;
+  border-top: 1px solid rgb(244 240 230 / 0.16);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cream-soft);
+}
+
+/* Linhas de contorno: o SVG gerado (scripts/build-contours.mjs) vira máscara, repetida em ladrilho
+   que emenda nas bordas; a cor vem de --lines, que cada seção define. */
+.contours { position: relative; isolation: isolate; }
+.contours::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--lines, transparent);
+  -webkit-mask: url('/assets/contornos.svg') 50% 0 / var(--tile-w) auto repeat;
+  mask: url('/assets/contornos.svg') 50% 0 / var(--tile-w) auto repeat;
+  pointer-events: none;
+}
+
+/* Título em duas fontes, uma linha cada: a grotesca em caixa alta e a serifa itálica
+   (dourada no escuro; no claro, --duo-accent troca a cor). */
+.duo {
+  font-size: var(--fs-head);
+  font-weight: 400;
+  line-height: 0.9;
+}
+.duo__a {
+  display: block;
+  font-family: var(--font-title);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.duo__b {
+  display: block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  letter-spacing: -0.03em;
+  color: var(--duo-accent, var(--gold));
+}
+
+/* Canhoto de ingresso (no lugar do card com recorte do site de referência): o card é uma pilha de
+   partes, os filhos diretos. Em cada emenda, uma meia-lua em cada lateral (máscara, então o fundo
+   aparece através dela) e o picote. O contorno fino contorna as meias-luas: quatro sombras de 1 px
+   no card inteiro, numa cor opaca para não manchar onde se somam. A C1 usa o mesmo no ingresso. */
+.stub {
+  --notch: 12px;
+  --stub-r: 12px;
+  --stub-bg: var(--graphite);
+  --stub-line: #39352d;
+  --stub-perf: rgb(244 240 230 / 0.26);
+  display: flex;
+  flex-direction: column;
+  filter:
+    drop-shadow(1px 0 0 var(--stub-line))
+    drop-shadow(-1px 0 0 var(--stub-line))
+    drop-shadow(0 1px 0 var(--stub-line))
+    drop-shadow(0 -1px 0 var(--stub-line));
+}
+.stub > * {
+  --cut-top: 0px;
+  --cut-bottom: 0px;
+  position: relative;
+  overflow: clip; /* uma foto dentro da parte segue os cantos arredondados */
+  background-color: var(--stub-bg);
+  -webkit-mask:
+    radial-gradient(circle at 0 0, #0000 var(--cut-top), #000 calc(var(--cut-top) + 0.5px)) 0 0 / 51% 51% no-repeat,
+    radial-gradient(circle at 100% 0, #0000 var(--cut-top), #000 calc(var(--cut-top) + 0.5px)) 100% 0 / 51% 51% no-repeat,
+    radial-gradient(circle at 0 100%, #0000 var(--cut-bottom), #000 calc(var(--cut-bottom) + 0.5px)) 0 100% / 51% 51% no-repeat,
+    radial-gradient(circle at 100% 100%, #0000 var(--cut-bottom), #000 calc(var(--cut-bottom) + 0.5px)) 100% 100% / 51% 51% no-repeat;
+  mask:
+    radial-gradient(circle at 0 0, #0000 var(--cut-top), #000 calc(var(--cut-top) + 0.5px)) 0 0 / 51% 51% no-repeat,
+    radial-gradient(circle at 100% 0, #0000 var(--cut-top), #000 calc(var(--cut-top) + 0.5px)) 100% 0 / 51% 51% no-repeat,
+    radial-gradient(circle at 0 100%, #0000 var(--cut-bottom), #000 calc(var(--cut-bottom) + 0.5px)) 0 100% / 51% 51% no-repeat,
+    radial-gradient(circle at 100% 100%, #0000 var(--cut-bottom), #000 calc(var(--cut-bottom) + 0.5px)) 100% 100% / 51% 51% no-repeat;
+}
+.stub > * + * { --cut-top: var(--notch); }
+.stub > :not(:last-child) { --cut-bottom: var(--notch); }
+.stub > :first-child { border-top-left-radius: var(--stub-r); border-top-right-radius: var(--stub-r); }
+.stub > :last-child { border-bottom-left-radius: var(--stub-r); border-bottom-right-radius: var(--stub-r); }
+/* O picote: traços curtos de uma meia-lua à outra, no alto da parte de baixo. */
+.stub > * + *::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: calc(var(--notch) + 6px);
+  right: calc(var(--notch) + 6px);
+  height: 2px;
+  background: linear-gradient(90deg, var(--stub-perf) 0 6px, #0000 6px) 0 0 / 11px 100% repeat-x;
+}

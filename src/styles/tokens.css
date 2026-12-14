@@ -1,0 +1,118 @@
+/*
+  Inova Awards v2 — jovem, dourado vivo; capa creme e meio escuro, no ritmo do site de referência.
+  Vorn: grotesca grossa, esportiva, para títulos e o nome gigante.
+  Kiltier: serifa de alto contraste (eixo wght 100–1000), de preferência em itálico, para as palavras de destaque.
+  Artlab: grotesca de texto, regular e semibold.
+  As três vêm da Envato (licença do usuário); aqui só entram subconjuntos woff2 gerados por `npm run fonts`.
+*/
+@font-face {
+  font-family: 'Vorn';
+  src: url('/fonts/vorn.woff2') format('woff2');
+  font-weight: 100 900; /* arquivo único (já grosso): evita negrito sintético */
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Kiltier';
+  src: url('/fonts/kiltier.woff2') format('woff2-variations'), url('/fonts/kiltier.woff2') format('woff2');
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Kiltier';
+  src: url('/fonts/kiltier-italic.woff2') format('woff2-variations'), url('/fonts/kiltier-italic.woff2') format('woff2');
+  font-weight: 100 1000;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Artlab';
+  src: url('/fonts/artlab.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Artlab';
+  src: url('/fonts/artlab-semibold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Fundo: preto quente e grafite. */
+  --ink: #0d0c0a;
+  --graphite: #1b1a17;
+  --graphite-2: #2a2824;
+
+  /* A única cor viva: o ouro do troféu. */
+  --gold: #f6c543;
+  --gold-deep: #c9952b;
+
+  /* Texto e o papel creme da capa. */
+  --cream: #f4f0e6;
+  --cream-soft: #b9b3a6;
+  --on-gold: #15120b;
+
+  /* Revisão 1: a galeria clareia do grafite até a areia; as linhas de contorno em cada fundo. */
+  --sand: #e8e1d3;
+  --lines-light: rgb(13 12 10 / 0.13);
+  --lines-dark: rgb(244 240 230 / 0.075);
+  /* Ladrilho das linhas de contorno (o SVG emenda nas bordas e se repete). */
+  --tile-w: max(1100px, 100vw);
+
+  /* Só para erro de formulário (funcional, não decorativo). */
+  --danger: #f2a495;
+
+  --font-title: 'Vorn', 'Arial Black', 'Helvetica Neue', system-ui, sans-serif;
+  --font-serif: 'Kiltier', 'Didot', Georgia, serif;
+  --font-text: 'Artlab', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Escala: pequeno, texto, meio, título, gigante. */
+  --fs-small: 14px;
+  --fs-body: 17px;
+  --fs-mid: clamp(22px, 2.2vw, 32px);
+  --fs-head: clamp(44px, 6.5vw, 104px);
+  --fs-giant: clamp(72px, 16vw, 260px);
+
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-pill: 999px;
+
+  /* Grade e respiro. */
+  --m: clamp(16px, 2.5vw, 36px);
+  --gap: clamp(12px, 1.6vw, 24px);
+  --section: clamp(104px, 11vw, 168px);
+
+  /* Movimento: saída forte e uma mola curta (quase sem sobra). */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: linear(0, 0.006, 0.025 2.8%, 0.101 6.1%, 0.539 18.9%, 0.721 25.3%, 0.849 31.5%, 0.937 38.1%, 0.968 41.8%, 0.991 45.7%, 1.006 50.1%, 1.015 55%, 1.017 63.9%, 1.001 85.9%, 1);
+  --dur-fast: 180ms;
+  --dur: 420ms;
+  --dur-slow: 900ms;
+
+  /*
+    Ponte v1 → v2: as seções antigas (abaixo da prévia) ainda usam estes nomes.
+    Saem na Fase B (B6), junto com as seções.
+  */
+  --ink-0: var(--ink);
+  --ink-1: var(--ink);
+  --ink-2: var(--graphite);
+  --ink-3: var(--graphite-2);
+  --ivory: var(--cream);
+  --ivory-soft: var(--cream-soft);
+  --paper: var(--cream);
+  --gold-1: var(--gold);
+  --gold-2: var(--gold);
+  --gold-3: var(--gold-deep);
+  --on-gold-soft: var(--on-gold);
+  --velvet: var(--graphite);
+  --velvet-2: var(--graphite);
+  --font-display: var(--font-title);
+  --fs-poster: var(--fs-head);
+  --fs-monument: var(--fs-giant);
+}

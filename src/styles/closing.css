@@ -1,0 +1,81 @@
+/* ---------- A noite (19 de dezembro): só o título e o parágrafo; o resto está na capa, no local e na inscrição ---------- */
+.noite {
+  display: grid;
+  gap: clamp(24px, 4vw, 48px);
+  padding: var(--section) var(--m) calc(var(--section) * 0.25);
+  background: var(--gold);
+  color: var(--on-gold);
+  --duo-accent: var(--on-gold);
+}
+.noite__title { font-size: clamp(60px, 11.5vw, 190px); line-height: 0.86; }
+.noite__title .duo__b { padding-left: 0.35em; }
+.noite__note { max-width: 30ch; font-family: var(--font-serif); font-size: var(--fs-mid); line-height: 1.2; }
+@media (min-width: 900px) {
+  .noite { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: end; }
+  .noite__title { grid-column: 1 / 9; }
+  .noite__note { grid-column: 9 / 13; padding-bottom: 0.6em; }
+}
+
+/* ---------- Dress code no celular: mais respiro do rabisco, "ELES" mais perto da linha de "ELAS", fecho centralizado ---------- */
+@media (max-width: 899px) {
+  .dress__stage { gap: 40px; }
+  .dress__scribble { margin-bottom: calc(var(--word) * 0.12 + 28px); }
+  .dress__foot { margin-inline: auto; text-align: center; margin-top: 72px; }
+}
+
+/* ---------- Rodapé: faixa dourada com um card escuro de aba, "A NOITE É SUA." e as mãos com o troféu ---------- */
+.footer { padding: var(--section) var(--m) 0; background: var(--gold); color: var(--on-gold); overflow: clip; }
+.foot { max-width: 1400px; margin-inline: auto; }
+.foot__tab {
+  width: fit-content;
+  min-width: 220px;
+  padding: 12px 52px 10px 22px;
+  border-radius: 16px 16px 0 0;
+  background: var(--ink);
+  color: var(--cream-soft);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 100%, 0 100%);
+}
+.foot__card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 16px;
+  padding: clamp(28px, 4vw, 56px) clamp(20px, 3vw, 48px) 0;
+  overflow: hidden;
+  border-radius: 0 28px 0 0;
+  background: var(--ink);
+  color: var(--cream);
+  --duo-accent: var(--gold);
+}
+.foot__title { grid-column: 1 / -1; font-size: clamp(56px, 13vw, 200px); line-height: 0.86; text-align: center; }
+.foot__title .duo__a, .foot__title .duo__b { display: block; }
+.foot__sign {
+  position: absolute;
+  z-index: 2;
+  top: clamp(70px, 11vw, 200px);
+  right: 4%;
+  width: clamp(130px, 28vw, 440px);
+  height: auto;
+  rotate: -6deg;
+  pointer-events: none;
+}
+.foot__h { margin-bottom: 10px; font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cream-soft); }
+.foot__col ul { display: grid; gap: 2px; }
+.foot__col a { display: inline-block; padding: 7px 0; text-decoration: none; }
+.foot__col a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.foot__mid { grid-column: 1 / -1; display: grid; justify-items: center; gap: 24px; order: 3; }
+.foot__photo { display: block; width: min(300px, 78%); aspect-ratio: 4 / 5; margin-bottom: -1px; overflow: clip; border-radius: 18px 18px 0 0; }
+.foot__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.foot__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 18px 0 20px; font-size: var(--fs-small); }
+.foot__legal a { color: inherit; }
+@media (min-width: 900px) {
+  .foot__card { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; }
+  .foot__col--pages { grid-column: 1; grid-row: 2; }
+  .foot__col--contact { grid-column: 3; grid-row: 2; justify-self: end; }
+  .foot__mid { grid-column: 2; grid-row: 2; order: 0; align-self: end; }
+  .foot__photo { width: min(100%, 420px); }
+}

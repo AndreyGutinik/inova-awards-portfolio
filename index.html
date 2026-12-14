@@ -1,0 +1,448 @@
+<!--
+
+     ;;;;;;;;              &&&      &&&&&  &&&&&   &&&&      &&&      &&&&&&&&&&    &&&&&&&&&&&       &&&&&&&
+   ;;;;;;;;;;;;;;         &&&&        &&&    &&&    &       &&&&       &&&    &&&    &&&      &&&    &&&    &&
+  ;;; ;;;;;;;;; ;;;      && &&&        &&&  & &&&   &      && &&&      &&&   &&&&    &&&       &&&   &&&&&
+  ;;; ;; ;;; ;; ;;;      &&&&&&&        &&& &  &&& &       &&&&&&&     &&&&&&&&      &&&       &&&       &&&&&
+  ;;; ;; ;;; ;; ;;;     &    &&&&        &&&   &&&&       &    &&&&    &&&  &&&&     &&&      &&&    &&    &&&
+   ;;; ; ;;; ; ;;;     &&&   &&&&&       &&&    &&       &&&   &&&&&  &&&&&   &&&&  &&&&&&&&&&&       &&&&&&&
+    ;; ; ;;; ; ;;
+    ;; ;; ; ;; ;;      &&&&&&  &&&&&&&     &&&&&&       &&&&&&&&&&       &&&&&       &&&&&&        &&&&&&
+     ;; ; ; ; ;;       &&&&&&  &&&&&&&&    &&&&&&     &&&&&&&&&&&&&&     &&&&&&      &&&&&        &&&&&&&&
+     ;;;;;;;;;;;       &&&&&&  &&&&&&&&&   &&&&&&   &&&&&&&    &&&&&&&    &&&&&&    &&&&&        &&&&&&&&&&
+      ;;;;;;;;;        &&&&&&  &&&&&&&&&&& &&&&&&   &&&&&        &&&&&     &&&&&&  &&&&&&       &&&&&  &&&&&
+      =========        &&&&&&  &&&&&&&&&&&&&&&&&&  &&&&&&        &&&&&&     &&&&& &&&&&&        &&&&&  &&&&&
+     &&&&&&&&&&&       &&&&&&  &&&&&& &&&&&&&&&&&   &&&&&        &&&&&      &&&&&&&&&&&        &&&&&&&&&&&&&&
+     &&&&&&&&&&&       &&&&&&  &&&&&&   &&&&&&&&&   &&&&&&&    &&&&&&&       &&&&&&&&&&       &&&&&&&&&&&&&&&&
+    &&&&&&&&&&&&&      &&&&&&  &&&&&&    &&&&&&&&     &&&&&&&&&&&&&&          &&&&&&&&       &&&&&&&    &&&&&&&
+   &&&&&&&&&&&&&&&     &&&&&&  &&&&&&     &&&&&&&       &&&&&&&&&&             &&&&&&        &&&&&&      &&&&&&
+
+-->
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Inova Awards · 19 de dezembro, 19h30 · Igreja Batista de Tupã</title>
+  <meta name="description" content="A premiação dos jovens destaques do ano da Igreja Batista de Tupã. Sábado, 19 de dezembro, às 19h30. Tapete vermelho, palco e jantar. Ingresso R$ 15.">
+  <meta name="theme-color" content="#f4f0e6">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Inova Awards · 19 de dezembro, 19h30">
+  <meta property="og:description" content="A premiação dos jovens destaques do ano. Tapete vermelho, palco e jantar na Igreja Batista de Tupã. Garanta seu ingresso.">
+  <meta property="og:image" content="https://andreygutinik.github.io/inova-awards-portfolio/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="1200">
+  <meta property="og:url" content="https://andreygutinik.github.io/inova-awards-portfolio/">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://andreygutinik.github.io/inova-awards-portfolio/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/vorn.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/artlab.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/kiltier.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(function(d){d.classList.add('js');var on=!matchMedia('(prefers-reduced-motion: reduce)').matches;if(on)try{on=!localStorage.getItem('awards-intro')}catch(e){}if(on)d.classList.add('intro-on')})(document.documentElement)</script>
+  <link rel="stylesheet" href="/src/styles/index.css">
+  <script src="config.js"></script>
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#inscricao">Pular para a inscrição</a>
+
+  <div id="intro" class="intro" hidden>
+    <div class="intro__stage" aria-hidden="true">
+      <div class="intro__lights">
+        <span class="intro__lamp intro__lamp--l"><span class="intro__beam"></span></span>
+        <span class="intro__lamp intro__lamp--c"><span class="intro__beam"></span></span>
+        <span class="intro__lamp intro__lamp--r"><span class="intro__beam"></span></span>
+      </div>
+      <div class="intro__center">
+        <span class="intro__pool"></span>
+        <picture>
+          <source type="image/avif" srcset="/assets/trophy-poster.avif">
+          <source type="image/webp" srcset="/assets/trophy-poster.webp">
+          <img class="intro__trophy" src="/assets/trophy-poster.png" width="800" height="1600" alt="" decoding="async">
+        </picture>
+      </div>
+      <p class="intro__logo"><span class="intro__logo-b">INOVA</span><span class="intro__logo-a">Awards</span></p>
+    </div>
+    <button type="button" class="intro__skip">Pular</button>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#hero" aria-label="Inova Awards, voltar ao início">
+      <span class="brand__b" aria-hidden="true">INOVA</span>
+      <span class="brand__a" aria-hidden="true">Awards</span>
+    </a>
+    <div class="topbar__actions">
+      <a class="btn btn--gold topbar__cta" href="#inscricao"><svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 6.5h17v3a2.5 2.5 0 0 0 0 5v3h-17v-3a2.5 2.5 0 0 0 0-5z"/><path d="M15 7v1.6M15 11.2v1.6M15 15.4V17"/></svg><span>Ingresso</span></a>
+      <button type="button" id="menu-btn" class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+        <span class="menu-btn__icon" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+    <nav id="menu" class="menu" aria-label="Seções" hidden>
+      <ul class="menu__list">
+        <li><a class="menu__link" href="#letreiro">A noite</a></li>
+        <li><a class="menu__link" href="#noite-galeria">Como vai ser</a></li>
+        <li><a class="menu__link" href="#dresscode">Dress code</a></li>
+        <li><a class="menu__link" href="#avisos">Dúvidas</a></li>
+        <li><a class="menu__link" href="#local">Local</a></li>
+      </ul>
+      <div class="menu__foot">
+        <p class="menu__when">Sáb 19 dez · 19h30 · Igreja Batista de Tupã</p>
+        <button type="button" id="sound-toggle" class="menu__sound" aria-pressed="false" hidden><span>Som</span><span class="menu__switch" aria-hidden="true"></span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="hero" class="hero contours" data-theme="light" aria-labelledby="hero-title">
+      <h1 id="hero-title" class="sr-only">Inova Awards: a noite dos destaques do ano</h1>
+      <div class="hero__stage">
+        <picture id="hero-fallback" class="hero__fallback">
+          <source type="image/avif" srcset="/assets/trophy-poster.avif">
+          <source type="image/webp" srcset="/assets/trophy-poster.webp">
+          <img src="/assets/trophy-poster.png" width="800" height="1600" alt="O troféu do Inova Awards: um leque de lâminas douradas com um disco no topo, sobre uma base preta quadrada." fetchpriority="high">
+        </picture>
+        <canvas id="hero-canvas" class="hero__canvas" aria-hidden="true"></canvas>
+      </div>
+      <aside class="folder hero__card" id="hero-card" aria-label="A noite">
+        <p class="folder__tab">A noite</p>
+        <div class="folder__body">
+          <p class="folder__when"><span>Sáb 19 dez</span> <span class="folder__time">19h30</span></p>
+          <p id="countdown" class="countdown" role="timer" hidden></p>
+          <p class="folder__where">Igreja Batista de Tupã</p>
+        </div>
+      </aside>
+      <p class="hero__lede">A noite dos <em>destaques</em> do ano. Tapete vermelho, palco e jantar por <span data-cfg="preco">R$ 15</span>.</p>
+    </section>
+
+    <section id="letreiro" class="letreiro contours" data-theme="dark" aria-labelledby="manifesto-title">
+      <div class="letreiro__stage">
+        <div class="marquee__row marquee__row--serif" data-dir="1">
+          <p class="marquee__track"><span class="marquee__item">A noite dos destaques ·</span><span class="marquee__item" aria-hidden="true">A noite dos destaques ·</span><span class="marquee__item" aria-hidden="true">A noite dos destaques ·</span><span class="marquee__item" aria-hidden="true">A noite dos destaques ·</span></p>
+        </div>
+        <div class="marquee__row marquee__row--sans" data-dir="-1">
+          <p class="marquee__track"><span class="marquee__item">Tapete vermelho · Palco · Jantar ·</span><span class="marquee__item" aria-hidden="true">Tapete vermelho · Palco · Jantar ·</span><span class="marquee__item" aria-hidden="true">Tapete vermelho · Palco · Jantar ·</span><span class="marquee__item" aria-hidden="true">Tapete vermelho · Palco · Jantar ·</span></p>
+        </div>
+        <figure class="letreiro__photo">
+          <picture>
+            <source type="image/avif" srcset="/assets/photos/premiacao-palco-640.avif 640w, /assets/photos/premiacao-palco-1200.avif 1200w, /assets/photos/premiacao-palco-1800.avif 1800w" sizes="(min-width: 900px) 34vw, 78vw">
+            <source type="image/webp" srcset="/assets/photos/premiacao-palco-640.webp 640w, /assets/photos/premiacao-palco-1200.webp 1200w, /assets/photos/premiacao-palco-1800.webp 1800w" sizes="(min-width: 900px) 34vw, 78vw">
+            <img src="/assets/photos/premiacao-palco-1200.jpg" srcset="/assets/photos/premiacao-palco-640.jpg 640w, /assets/photos/premiacao-palco-1200.jpg 1200w, /assets/photos/premiacao-palco-1800.jpg 1800w" sizes="(min-width: 900px) 34vw, 78vw" width="1800" height="1208" alt="O troféu dourado sob o holofote no palco, com a plateia de costas." loading="lazy" decoding="async">
+          </picture>
+        </figure>
+        <img class="letreiro__sign" src="/assets/assinatura-inova.svg" width="3120" height="1584" alt="" loading="lazy" decoding="async">
+      </div>
+      <p class="letreiro__note">Igreja Batista de Tupã <span aria-hidden="true">·</span> sábado, 19 de dezembro</p>
+      <h2 id="manifesto-title" class="manifesto"><em>Celebrar</em> quem fez o ano acontecer, aplaudir cada <em>destaque</em> no palco e fechar a noite à mesa, com a galera toda <em>junta</em>.</h2>
+    </section>
+
+    <section id="noite-galeria" class="gallery contours" data-theme="dark" data-bg="sand" aria-labelledby="galeria-title">
+      <div class="gallery__viewport">
+        <div class="gallery__canvas">
+          <h2 id="galeria-title" class="gallery__title">Como vai ser a <em>noite</em></h2>
+          <ol class="gallery__list">
+            <li class="gallery__item" style="--x: 10; --y: 34; --h: 54; --col: 1 / -1">
+              <picture>
+                <source type="image/avif" srcset="/assets/photos/chegada-tapete-640.avif 640w, /assets/photos/chegada-tapete-1200.avif 1200w, /assets/photos/chegada-tapete-1800.avif 1800w" sizes="(min-width: 900px) 54vw, 92vw">
+                <source type="image/webp" srcset="/assets/photos/chegada-tapete-640.webp 640w, /assets/photos/chegada-tapete-1200.webp 1200w, /assets/photos/chegada-tapete-1800.webp 1800w" sizes="(min-width: 900px) 54vw, 92vw">
+                <img src="/assets/photos/chegada-tapete-1200.jpg" srcset="/assets/photos/chegada-tapete-640.jpg 640w, /assets/photos/chegada-tapete-1200.jpg 1200w, /assets/photos/chegada-tapete-1800.jpg 1800w" sizes="(min-width: 900px) 54vw, 92vw" width="1800" height="1208" alt="Jovens em trajes de gala, de costas, caminhando pelo tapete vermelho até a entrada iluminada, entre flashes." loading="lazy" decoding="async">
+              </picture>
+            </li>
+            <li class="gallery__item" data-tone="muted" style="--x: 84; --y: 7; --h: 22; --col: 7 / -1">
+              <picture>
+                <source type="image/avif" srcset="/assets/photos/chegada-flash-640.avif 640w, /assets/photos/chegada-flash-1200.avif 1200w, /assets/photos/chegada-flash-1800.avif 1800w" sizes="(min-width: 900px) 14vw, 46vw">
+                <source type="image/webp" srcset="/assets/photos/chegada-flash-640.webp 640w, /assets/photos/chegada-flash-1200.webp 1200w, /assets/photos/chegada-flash-1800.webp 1800w" sizes="(min-width: 900px) 14vw, 46vw">
+                <img src="/assets/photos/chegada-flash-1200.jpg" srcset="/assets/photos/chegada-flash-640.jpg 640w, /assets/photos/chegada-flash-1200.jpg 1200w, /assets/photos/chegada-flash-1800.jpg 1800w" sizes="(min-width: 900px) 14vw, 46vw" width="1800" height="2234" alt="A barra de um vestido longo verde ao lado de um terno escuro no tapete vermelho, com confete no chão." loading="lazy" decoding="async">
+              </picture>
+            </li>
+            <li class="gallery__item" style="--x: 104; --y: 44; --h: 42; --col: 1 / 9">
+              <picture>
+                <source type="image/avif" srcset="/assets/photos/premiacao-aplausos-640.avif 640w, /assets/photos/premiacao-aplausos-1200.avif 1200w, /assets/photos/premiacao-aplausos-1800.avif 1800w" sizes="(min-width: 900px) 24vw, 62vw">
+                <source type="image/webp" srcset="/assets/photos/premiacao-aplausos-640.webp 640w, /assets/photos/premiacao-aplausos-1200.webp 1200w, /assets/photos/premiacao-aplausos-1800.webp 1800w" sizes="(min-width: 900px) 24vw, 62vw">
+                <img src="/assets/photos/premiacao-aplausos-1200.jpg" srcset="/assets/photos/premiacao-aplausos-640.jpg 640w, /assets/photos/premiacao-aplausos-1200.jpg 1200w, /assets/photos/premiacao-aplausos-1800.jpg 1800w" sizes="(min-width: 900px) 24vw, 62vw" width="1800" height="2234" alt="Mãos aplaudindo em primeiro plano enquanto uma jovem, de costas, caminha até o troféu no palco." loading="lazy" decoding="async">
+              </picture>
+            </li>
+            <li class="gallery__item" style="--x: 148; --y: 8; --h: 46; --col: 1 / -1">
+              <picture>
+                <source type="image/avif" srcset="/assets/photos/premiacao-palco-640.avif 640w, /assets/photos/premiacao-palco-1200.avif 1200w, /assets/photos/premiacao-palco-1800.avif 1800w" sizes="(min-width: 900px) 50vw, 92vw">
+                <source type="image/webp" srcset="/assets/photos/premiacao-palco-640.webp 640w, /assets/photos/premiacao-palco-1200.webp 1200w, /assets/photos/premiacao-palco-1800.webp 1800w" sizes="(min-width: 900px) 50vw, 92vw">
+                <img src="/assets/photos/premiacao-palco-1200.jpg" srcset="/assets/photos/premiacao-palco-640.jpg 640w, /assets/photos/premiacao-palco-1200.jpg 1200w, /assets/photos/premiacao-palco-1800.jpg 1800w" sizes="(min-width: 900px) 50vw, 92vw" width="1800" height="1208" alt="O troféu dourado sob o holofote no palco, com a plateia de costas." loading="lazy" decoding="async">
+              </picture>
+            </li>
+            <li class="gallery__item" data-tone="muted" style="--x: 142; --y: 64; --h: 24; --col: 6 / 12">
+              <picture>
+                <source type="image/avif" srcset="/assets/photos/jantar-brinde-640.avif 640w, /assets/photos/jantar-brinde-1200.avif 1200w, /assets/photos/jantar-brinde-1800.avif 1800w" sizes="(min-width: 900px) 14vw, 42vw">
+                <source type="image/webp" srcset="/assets/photos/jantar-brinde-640.webp 640w, /assets/photos/jantar-brinde-1200.webp 1200w, /assets/photos/jantar-brinde-1800.webp 1800w" sizes="(min-width: 900px) 14vw, 42vw">
+                <img src="/assets/photos/jantar-brinde-1200.jpg" srcset="/assets/photos/jantar-brinde-640.jpg 640w, /assets/photos/jantar-brinde-1200.jpg 1200w, /assets/photos/jantar-brinde-1800.jpg 1800w" sizes="(min-width: 900px) 14vw, 42vw" width="1800" height="2234" alt="Mãos brindando com taças de água sobre a mesa posta, sob os lustres." loading="lazy" decoding="async">
+              </picture>
+            </li>
+            <li class="gallery__item" style="--x: 172; --y: 62; --h: 30; --col: 2 / -1">
+              <picture>
+                <source type="image/avif" srcset="/assets/photos/jantar-mesa-640.avif 640w, /assets/photos/jantar-mesa-1200.avif 1200w, /assets/photos/jantar-mesa-1800.avif 1800w" sizes="(min-width: 900px) 32vw, 84vw">
+                <source type="image/webp" srcset="/assets/photos/jantar-mesa-640.webp 640w, /assets/photos/jantar-mesa-1200.webp 1200w, /assets/photos/jantar-mesa-1800.webp 1800w" sizes="(min-width: 900px) 32vw, 84vw">
+                <img src="/assets/photos/jantar-mesa-1200.jpg" srcset="/assets/photos/jantar-mesa-640.jpg 640w, /assets/photos/jantar-mesa-1200.jpg 1200w, /assets/photos/jantar-mesa-1800.jpg 1800w" sizes="(min-width: 900px) 32vw, 84vw" width="1800" height="1208" alt="Mesa comprida posta com velas, rosas brancas, taças e talheres dourados." loading="lazy" decoding="async">
+              </picture>
+            </li>
+            <li class="gallery__item" style="--x: 230; --y: 12; --h: 64; --col: 1 / 10">
+              <picture>
+                <source type="image/avif" srcset="/assets/photos/macarrao-chapa-640.avif 640w, /assets/photos/macarrao-chapa-1200.avif 1200w, /assets/photos/macarrao-chapa-1800.avif 1800w" sizes="(min-width: 900px) 36vw, 74vw">
+                <source type="image/webp" srcset="/assets/photos/macarrao-chapa-640.webp 640w, /assets/photos/macarrao-chapa-1200.webp 1200w, /assets/photos/macarrao-chapa-1800.webp 1800w" sizes="(min-width: 900px) 36vw, 74vw">
+                <img src="/assets/photos/macarrao-chapa-1200.jpg" srcset="/assets/photos/macarrao-chapa-640.jpg 640w, /assets/photos/macarrao-chapa-1200.jpg 1200w, /assets/photos/macarrao-chapa-1800.jpg 1800w" sizes="(min-width: 900px) 36vw, 74vw" width="1800" height="2234" alt="Macarrão com carne moída sendo preparado na chapa, com o salão do jantar ao fundo." loading="lazy" decoding="async">
+              </picture>
+            </li>
+            <li class="gallery__item" data-tone="muted" style="--x: 292; --y: 52; --h: 32; --col: 7 / -1">
+              <picture>
+                <source type="image/avif" srcset="/assets/photos/macarrao-prato-640.avif 640w, /assets/photos/macarrao-prato-1200.avif 1200w, /assets/photos/macarrao-prato-1800.avif 1800w" sizes="(min-width: 900px) 18vw, 46vw">
+                <source type="image/webp" srcset="/assets/photos/macarrao-prato-640.webp 640w, /assets/photos/macarrao-prato-1200.webp 1200w, /assets/photos/macarrao-prato-1800.webp 1800w" sizes="(min-width: 900px) 18vw, 46vw">
+                <img src="/assets/photos/macarrao-prato-1200.jpg" srcset="/assets/photos/macarrao-prato-640.jpg 640w, /assets/photos/macarrao-prato-1200.jpg 1200w, /assets/photos/macarrao-prato-1800.jpg 1800w" sizes="(min-width: 900px) 18vw, 46vw" width="1800" height="2234" alt="Prato de macarrão com carne moída, ao lado de uma taça de água e uma vela." loading="lazy" decoding="async">
+              </picture>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="noite" class="noite" data-theme="gold" data-bg="gold" aria-labelledby="noite-title">
+      <h2 id="noite-title" class="noite__title duo"><span class="duo__a">19 de</span> <span class="duo__b">dezembro</span></h2>
+      <p class="noite__note">As luzes se apagam às 19h30. O tapete vermelho abre a noite, a premiação toma o palco e o jantar fecha com todo mundo à mesa.</p>
+    </section>
+
+    <section id="dresscode" class="dress" data-theme="gold" data-bg="gold" aria-labelledby="dress-title">
+      <div class="dress__head">
+        <h2 id="dress-title" class="dress__label">Dress code</h2>
+        <p class="dress__lede">Separa o look: essa noite vai ser histórica.</p>
+      </div>
+      <div class="dress__stage">
+        <img class="dress__scribble" src="/assets/rabisco-black-tie.svg" width="2919" height="747" alt="Black tie (se quiser)." loading="lazy" decoding="async">
+        <div class="dress__col dress__col--elas">
+          <h3 class="dress__word dress__word--elas">Elas</h3>
+          <picture class="dress__photo">
+            <source type="image/avif" srcset="/assets/photos/dress-ela-640.avif 640w, /assets/photos/dress-ela-1200.avif 1200w, /assets/photos/dress-ela-1800.avif 1800w" sizes="(min-width: 900px) 34vw, 84vw">
+            <source type="image/webp" srcset="/assets/photos/dress-ela-640.webp 640w, /assets/photos/dress-ela-1200.webp 1200w, /assets/photos/dress-ela-1800.webp 1800w" sizes="(min-width: 900px) 34vw, 84vw">
+            <img src="/assets/photos/dress-ela-1200.jpg" srcset="/assets/photos/dress-ela-640.jpg 640w, /assets/photos/dress-ela-1200.jpg 1200w, /assets/photos/dress-ela-1800.jpg 1800w" sizes="(min-width: 900px) 34vw, 84vw" width="1800" height="2234" alt="Vestido longo preto e brilhante, com a mão de leve na saia, no salão da festa." loading="lazy" decoding="async">
+          </picture>
+          <p class="dress__line">Vestido longo ou de festa. Salto, se quiser.</p>
+        </div>
+        <div class="dress__col dress__col--eles">
+          <h3 class="dress__word dress__word--eles">Eles</h3>
+          <picture class="dress__photo">
+            <source type="image/avif" srcset="/assets/photos/dress-ele-640.avif 640w, /assets/photos/dress-ele-1200.avif 1200w, /assets/photos/dress-ele-1800.avif 1800w" sizes="(min-width: 900px) 27vw, 72vw">
+            <source type="image/webp" srcset="/assets/photos/dress-ele-640.webp 640w, /assets/photos/dress-ele-1200.webp 1200w, /assets/photos/dress-ele-1800.webp 1800w" sizes="(min-width: 900px) 27vw, 72vw">
+            <img src="/assets/photos/dress-ele-1200.jpg" srcset="/assets/photos/dress-ele-640.jpg 640w, /assets/photos/dress-ele-1200.jpg 1200w, /assets/photos/dress-ele-1800.jpg 1800w" sizes="(min-width: 900px) 27vw, 72vw" width="1800" height="2141" alt="Smoking preto com gravata-borboleta e a mão ajustando a abotoadura dourada." loading="lazy" decoding="async">
+          </picture>
+          <p class="dress__line">Terno escuro, gravata ou gravata-borboleta.</p>
+        </div>
+      </div>
+      <p class="dress__foot">Ninguém é obrigado: vem do jeito que você se sente bem.</p>
+    </section>
+
+    <section id="avisos" class="faq" data-theme="dark" data-bg="ink" aria-labelledby="avisos-title">
+      <h2 id="avisos-title" class="duo"><span class="duo__a">Antes de</span> <span class="duo__b">se inscrever</span></h2>
+      <ul class="faq__grid">
+        <li class="faq__card stub">
+          <h3 class="faq__q">Preciso ir de gala?</h3>
+          <p class="faq__a">Não. A gala é opcional: vem do jeito que você se sente bem. Ninguém fica de fora por causa da roupa.</p>
+        </li>
+        <li class="faq__card stub">
+          <h3 class="faq__q">O jantar está incluso?</h3>
+          <p class="faq__a">Está. Depois da premiação tem macarrão na chapa pra todo mundo, já pago nos <span data-cfg="preco">R$ 15</span>.</p>
+        </li>
+        <li class="faq__card faq__card--photo stub">
+          <picture class="faq__pic">
+            <source type="image/avif" srcset="/assets/photos/chegada-degrau-640.avif 640w, /assets/photos/chegada-degrau-1200.avif 1200w, /assets/photos/chegada-degrau-1800.avif 1800w" sizes="(min-width: 900px) 23vw, 92vw">
+            <source type="image/webp" srcset="/assets/photos/chegada-degrau-640.webp 640w, /assets/photos/chegada-degrau-1200.webp 1200w, /assets/photos/chegada-degrau-1800.webp 1800w" sizes="(min-width: 900px) 23vw, 92vw">
+            <img src="/assets/photos/chegada-degrau-1200.jpg" srcset="/assets/photos/chegada-degrau-640.jpg 640w, /assets/photos/chegada-degrau-1200.jpg 1200w, /assets/photos/chegada-degrau-1800.jpg 1800w" sizes="(min-width: 900px) 23vw, 92vw" width="1800" height="2234" alt="A barra de um vestido longo champanhe e a sandália dourada descendo o degrau para o tapete vermelho, com os flashes ao fundo." loading="lazy" decoding="async">
+          </picture>
+          <p class="faq__tag">Chegada · <b>19h30</b></p>
+        </li>
+        <li class="faq__card stub">
+          <h3 class="faq__q">Posso inscrever mais gente?</h3>
+          <p class="faq__a">Pode. Uma inscrição leva até <span data-cfg="max">10</span> pessoas, e cada uma ganha o próprio ingresso com o nome dela.</p>
+        </li>
+        <li class="faq__card stub">
+          <h3 class="faq__q">Como eu pago?</h3>
+          <p class="faq__a">No Pix, com o valor já calculado (dois ingressos, <span data-cfg="preco-2">R$ 30,00</span>), ou em dinheiro com o líder. Pagou no Pix? Manda o comprovante no WhatsApp dele.</p>
+        </li>
+        <li class="faq__card stub">
+          <h3 class="faq__q">Como sei que deu certo?</h3>
+          <p class="faq__a">Confirmou, o ingresso aparece na tela e seu nome entra na lista. Quando o líder recebe, a inscrição fica como paga.</p>
+        </li>
+        <li class="faq__card stub">
+          <h3 class="faq__q">Ficou alguma dúvida?</h3>
+          <p class="faq__a">Chama o Líder Demo no WhatsApp: <a href="https://wa.me/5511999990000" data-wa target="_blank" rel="noopener">(11)&nbsp;99999-0000</a>.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="como" class="steps" data-theme="dark" data-bg="ink" aria-labelledby="como-title">
+      <h2 id="como-title" class="duo"><span class="duo__a">Como</span> <span class="duo__b">funciona</span></h2>
+      <ol class="steps__list">
+        <li class="steps__card stub">
+          <div class="steps__head"><span class="steps__num" aria-hidden="true">01</span><h3 class="steps__name">Aqui no site</h3></div>
+          <p class="steps__text">Seu WhatsApp, quantos ingressos e o nome de cada pessoa. Leva um minuto.</p>
+        </li>
+        <li class="steps__card stub">
+          <div class="steps__head"><span class="steps__num" aria-hidden="true">02</span><h3 class="steps__name">O pagamento</h3></div>
+          <p class="steps__text">Pix com o valor travado (<span data-cfg="preco">R$ 15</span> cada) ou dinheiro com o líder.</p>
+        </li>
+        <li class="steps__card stub">
+          <div class="steps__head"><span class="steps__num" aria-hidden="true">03</span><h3 class="steps__name">Pronto</h3></div>
+          <p class="steps__text">Manda o comprovante pro líder. Seu nome entra na lista e o ingresso é seu.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="local" class="local contours" data-theme="light" data-bg="cream" aria-labelledby="local-title">
+      <h2 id="local-title" class="local__label">Local</h2>
+      <p class="local__name duo"><span class="duo__a">Igreja Batista</span> <span class="duo__b">de Tupã<svg class="local__pin" viewBox="0 0 64 84" aria-hidden="true" focusable="false"><ellipse cx="32" cy="79" rx="13" ry="3.5" fill="currentColor" opacity="0.18"/><path d="M32 3C17.6 3 6 14.4 6 28.6 6 47 29.2 70.4 30.2 71.4a2.5 2.5 0 0 0 3.6 0C34.8 70.4 58 47 58 28.6 58 14.4 46.4 3 32 3Z" fill="#f6c543" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="28" r="9" fill="currentColor"/></svg></span></p>
+      <div class="local__info">
+        <p class="local__addr">Rua Canadá, 625 · Parque das Nações, Tupã&nbsp;-&nbsp;SP</p>
+        <p class="local__when">Sábado, 19/12, às 19h30</p>
+      </div>
+      <div class="local__actions">
+        <a class="btn btn--gold" data-maps="google" href="https://www.google.com/maps/search/?api=1&amp;query=Igreja%20Batista%20de%20Tup%C3%A3%2C%20Rua%20Canad%C3%A1%2C%20625%2C%20Parque%20das%20Na%C3%A7%C3%B5es%2C%20Tup%C3%A3%20-%20SP" target="_blank" rel="noopener">Google Maps<svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a class="btn btn--gold" data-maps="waze" href="https://waze.com/ul?q=Rua%20Canad%C3%A1%2C%20625%2C%20Parque%20das%20Na%C3%A7%C3%B5es%2C%20Tup%C3%A3%20-%20SP&amp;navigate=yes" target="_blank" rel="noopener">Waze<svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a class="local__wa" data-wa href="https://wa.me/5511999990000" target="_blank" rel="noopener">WhatsApp do líder: (11)&nbsp;99999-0000</a>
+      </div>
+    </section>
+
+    <section id="inscricao" class="insc" data-theme="dark" data-bg="ink" aria-labelledby="insc-title">
+      <div class="insc__wrap">
+        <div class="insc__head">
+          <h2 id="insc-title" class="insc__title">Garanta seu lugar</h2>
+          <p class="insc__lede"><span data-cfg="preco">R$ 15</span> por pessoa</p>
+        </div>
+        <p class="insc__closed" role="status">Inscrições encerradas. Obrigado por fazer parte do Inova Awards.</p>
+        <div class="insc__body">
+          <form id="form" class="form" novalidate>
+            <p class="form__demo" role="note">Versão de demonstração: o formulário funciona, mas nada é enviado nem cobrado.</p>
+            <noscript><p class="form__noscript">Ative o JavaScript para se inscrever, ou chame o líder no WhatsApp: <a href="https://wa.me/5511999990000">(11) 99999-0000</a>.</p></noscript>
+            <fieldset class="names" id="names">
+              <legend class="sr-only">Nomes nos ingressos</legend>
+              <div class="field">
+                <label class="field__label" for="nome-1">Seu nome</label>
+                <input class="field__input" id="nome-1" name="nome" autocomplete="name" placeholder="Nome e sobrenome" required aria-describedby="nome-1-erro">
+                <p class="field__error" id="nome-1-erro"></p>
+              </div>
+            </fieldset>
+            <div class="form__row2">
+              <div class="field field--tel">
+                <label class="field__label" for="telefone">WhatsApp</label>
+                <input class="field__input" id="telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(14) 99999-9999" required aria-describedby="telefone-erro">
+                <p class="field__error" id="telefone-erro"></p>
+              </div>
+              <div class="field field--qty">
+                <span class="field__label" id="qty-label">Ingressos</span>
+                <div class="stepper" role="group" aria-labelledby="qty-label">
+                  <button type="button" class="stepper__btn" id="minus" aria-label="Menos um ingresso" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="2.4"/></svg></button>
+                  <output class="stepper__value" id="qty" aria-labelledby="qty-label">1</output>
+                  <button type="button" class="stepper__btn" id="plus" aria-label="Mais um ingresso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" stroke="currentColor" stroke-width="2.4"/></svg></button>
+                </div>
+              </div>
+            </div>
+            <fieldset class="pay">
+              <legend class="field__label">Pagamento</legend>
+              <div class="pay__options">
+                <label class="choice"><input type="radio" name="pagamento" value="Pix" checked><span class="choice__name">Pix</span></label>
+                <label class="choice"><input type="radio" name="pagamento" value="Dinheiro"><span class="choice__name">Dinheiro</span></label>
+              </div>
+            </fieldset>
+            <p id="form-error" class="form__error" role="alert" hidden></p>
+            <div class="form__foot">
+              <div class="total" aria-live="polite">
+                <span class="total__fee" id="fee" hidden></span>
+                <span class="total__label" id="tlabel">1 ingresso</span>
+                <strong class="total__value" id="total">R$ 15,00</strong>
+              </div>
+              <button id="send" class="btn" type="submit">Confirmar inscrição</button>
+            </div>
+          </form>
+
+          <aside class="preview" aria-label="Prévia do seu ingresso">
+          <div class="ticket" data-ui>
+            <div class="ticket__main">
+              <p class="ticket__brand">Inova <b>Awards</b></p>
+              <p class="ticket__kind">Convidado de honra</p>
+              <p class="ticket__name" id="ticket-name">Seu nome aqui</p>
+              <p class="ticket__when"><span>19.12.2026</span><span>19h30</span><span>Tupã - SP</span></p>
+            </div>
+            <div class="ticket__stub">
+              <span class="ticket__bars" aria-hidden="true"></span>
+              <p class="ticket__count" id="ticket-count">1 ingresso · R$ 15,00</p>
+            </div>
+          </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="confirmacao" class="confirmacao" data-theme="dark" aria-labelledby="conf-title" hidden>
+      <div class="conf">
+        <div class="conf__left">
+          <h2 id="conf-title" class="confirmacao__title duo" tabindex="-1"></h2>
+          <div class="ticket ticket--done" data-ui>
+            <div class="ticket__main">
+              <p class="ticket__brand">Inova <b>Awards</b></p>
+              <p class="conf__count" id="conf-count"></p>
+              <dl id="conf-list" class="confirmacao__list"></dl>
+            </div>
+            <div class="ticket__stub">
+              <span class="ticket__bars" aria-hidden="true"></span>
+              <p class="ticket__count"><strong id="conf-total"></strong></p>
+            </div>
+            <p class="ticket__stamp" aria-hidden="true">Pago</p>
+          </div>
+        </div>
+        <div class="conf__right">
+          <div id="conf-payment"></div>
+          <div class="conf__tickets" id="conf-tickets"></div>
+          <button type="button" class="btn btn--ink conf__paid" id="conf-paid">Já paguei</button>
+          <button type="button" class="conf__new" id="conf-new">Fazer outra inscrição</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" data-theme="gold" data-bg="gold">
+    <div class="foot">
+      <p class="foot__tab">Inova Awards 2026</p>
+      <div class="foot__card">
+        <h2 class="foot__title duo"><span class="duo__a">A noite</span> <span class="duo__b">é sua.</span></h2>
+        <img class="foot__sign" src="/assets/assinatura-inova.svg" width="3120" height="1584" alt="" loading="lazy" decoding="async">
+        <nav class="foot__col foot__col--pages" aria-label="Páginas">
+          <h3 class="foot__h">Páginas</h3>
+          <ul>
+            <li><a href="#noite">A noite</a></li>
+            <li><a href="#como">Como vai ser</a></li>
+            <li><a href="#dresscode">Dress code</a></li>
+            <li><a href="#avisos">Dúvidas</a></li>
+            <li><a href="#local">Local</a></li>
+          </ul>
+        </nav>
+        <div class="foot__col foot__col--contact">
+          <h3 class="foot__h">Fale com a gente</h3>
+          <ul>
+            <li><a href="https://wa.me/5511999990000" data-wa target="_blank" rel="noopener">WhatsApp do líder</a></li>
+            <li><a data-maps="google" href="https://www.google.com/maps/search/?api=1&amp;query=Igreja%20Batista%20de%20Tup%C3%A3%2C%20Rua%20Canad%C3%A1%2C%20625%2C%20Parque%20das%20Na%C3%A7%C3%B5es%2C%20Tup%C3%A3%20-%20SP" target="_blank" rel="noopener">Google Maps</a></li>
+            <li><a data-maps="waze" href="https://waze.com/ul?q=Rua%20Canad%C3%A1%2C%20625%2C%20Parque%20das%20Na%C3%A7%C3%B5es%2C%20Tup%C3%A3%20-%20SP&amp;navigate=yes" target="_blank" rel="noopener">Waze</a></li>
+          </ul>
+        </div>
+        <div class="foot__mid">
+          <picture class="foot__photo">
+            <source type="image/avif" srcset="/assets/photos/premiacao-trofeu-maos-640.avif 640w, /assets/photos/premiacao-trofeu-maos-1200.avif 1200w, /assets/photos/premiacao-trofeu-maos-1800.avif 1800w" sizes="(min-width: 900px) 30vw, 80vw">
+            <source type="image/webp" srcset="/assets/photos/premiacao-trofeu-maos-640.webp 640w, /assets/photos/premiacao-trofeu-maos-1200.webp 1200w, /assets/photos/premiacao-trofeu-maos-1800.webp 1800w" sizes="(min-width: 900px) 30vw, 80vw">
+            <img src="/assets/photos/premiacao-trofeu-maos-1200.jpg" srcset="/assets/photos/premiacao-trofeu-maos-640.jpg 640w, /assets/photos/premiacao-trofeu-maos-1200.jpg 1200w, /assets/photos/premiacao-trofeu-maos-1800.jpg 1800w" sizes="(min-width: 900px) 30vw, 80vw" width="1800" height="2234" alt="Mãos erguendo o troféu dourado do Inova Awards." loading="lazy" decoding="async">
+          </picture>
+        </div>
+      </div>
+      <div class="foot__legal">
+        <span>Inova Awards 2026 · Igreja Batista de Tupã · Rua Canadá, 625 · Tupã - SP</span>
+        <a href="#hero">Voltar ao topo</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

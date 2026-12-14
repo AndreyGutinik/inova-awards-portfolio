@@ -1,0 +1,44 @@
+/* ---------- Movimento ----------
+   Rolagem suave (Lenis) e o estado inicial da entrada da capa. O estado escondido só vale com
+   JavaScript (classe .js no <head>); o motion.js põe .motion quando assume. Se o script não rodar,
+   tudo aparece sozinho em 2,5 s. Com "reduzir movimento" o JS só faz um esmaecimento de 200 ms. */
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }
+
+.js:not(.motion) .topbar,
+.js:not(.motion) .hero__card,
+.js:not(.motion) .hero__lede { opacity: 0; animation: failsafe 400ms var(--ease-out) 2.5s forwards; }
+@keyframes failsafe { to { opacity: 1; } }
+
+/* ---------- Cursor (só mouse): anel dourado no escuro, cor de tinta no claro ---------- */
+.cursor {
+  --ring: var(--gold);
+  position: fixed;
+  z-index: 300;
+  left: 0;
+  top: 0;
+  width: 14px;
+  height: 14px;
+  translate: -50% -50%;
+  border: 1.5px solid var(--ring);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    width 260ms var(--ease-out),
+    height 260ms var(--ease-out),
+    border-color 200ms ease,
+    opacity 200ms ease;
+}
+.cursor[data-theme='light'], .cursor[data-theme='gold'] { --ring: var(--ink); }
+.cursor.is-on { opacity: 1; }
+.cursor.is-big { width: 64px; height: 64px; }
+@media (pointer: coarse) {
+  .cursor { display: none; }
+}
+
+/* ---------- Inscrições encerradas (no dia e depois da noite) ---------- */
+.is-closed .btn[href='#inscricao'] { display: none; }

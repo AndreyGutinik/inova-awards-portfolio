@@ -1,0 +1,133 @@
+/* ---------- Abertura (holofotes) ----------
+   Tela preta: três holofotes acendem um a um sobre o troféu, o logo entra e o painel sobe
+   revelando a capa (intro.js). O <head> põe .intro-on no <html> antes da primeira pintura (primeira
+   visita, sem movimento reduzido), para a capa não piscar antes da abertura.
+   Rede de segurança só em CSS: a abertura some sozinha 4,5 s depois de aparecer, ou depois que o
+   JS assume, mesmo se o JS parar no meio. */
+.intro {
+  position: fixed;
+  z-index: 250;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: clip;
+  background: var(--ink);
+  color: var(--cream);
+  animation: intro-failsafe 400ms ease 4.5s forwards;
+}
+/* Antes do JS: vence o [hidden] global (base.css) quando o <head> decidiu mostrar. */
+.intro-on .intro[hidden] { display: grid !important; }
+/* Nome novo: o relógio da rede de segurança recomeça quando o JS assume. */
+.intro.is-running { animation-name: intro-failsafe-js; }
+@keyframes intro-failsafe { to { opacity: 0; visibility: hidden; } }
+@keyframes intro-failsafe-js { to { opacity: 0; visibility: hidden; } }
+
+.intro__stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+/* Holofotes: as lâmpadas ficam fora da tela, no alto, e cada cone aponta para o troféu (atan2 mede
+   o ângulo até o centro em qualquer tela). A luz some no chão do palco, onde fica a poça. */
+.intro__lights {
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(to bottom, #000 38%, transparent 70%);
+}
+.intro__lamp {
+  --w: clamp(120px, 30vw, 470px);
+  position: absolute;
+  top: -12vh;
+  left: var(--x);
+  width: var(--w);
+  height: 130vh;
+  margin-left: calc(var(--w) / -2);
+  transform-origin: 50% 0;
+  transform: rotate(var(--tilt));
+  transform: rotate(calc(-1 * atan2(50vw - var(--x), 64vh)));
+  /* O desfoque fica na lâmpada: no próprio cone, o recorte viria depois do filtro e deixaria a borda dura. */
+  filter: blur(16px);
+  mix-blend-mode: screen;
+}
+.intro__lamp--l { --x: 26vw; --tilt: -24deg; }
+.intro__lamp--c { --x: 50vw; --tilt: 0deg; }
+.intro__lamp--r { --x: 74vw; --tilt: 24deg; }
+/* O cone acende de cima para baixo no JS: miolo claro, laterais que somem. */
+.intro__beam {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 0;
+  background: linear-gradient(to right, transparent 6%, rgb(255 240 204 / 0.5) 50%, transparent 94%);
+  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Troféu no escuro (brilho 0,15) e a poça de luz no chão, que cresce a cada holofote. */
+.intro__center {
+  position: relative;
+  display: grid;
+  place-items: center;
+  translate: 0 -4vh;
+}
+.intro__trophy {
+  position: relative;
+  width: auto;
+  height: min(54vh, 520px, 96vw);
+  filter: brightness(0.15);
+}
+.intro__pool {
+  --pw: min(96vw, 720px);
+  position: absolute;
+  left: 50%;
+  bottom: -6%;
+  width: var(--pw);
+  aspect-ratio: 5 / 1;
+  margin-left: calc(var(--pw) / -2);
+  background: radial-gradient(closest-side, rgb(246 197 67 / 0.38), rgb(246 197 67 / 0.1) 58%, transparent);
+  opacity: 0;
+}
+
+/* O logo do topo, grande: AWARDS (serifa) sobre INOVA (grotesca, em ouro). */
+.intro__logo {
+  --s: clamp(46px, 6vw, 92px);
+  position: absolute;
+  inset: auto 0 clamp(56px, 11vh, 132px);
+  display: grid;
+  justify-items: center;
+  line-height: 0.84;
+  text-transform: uppercase;
+  opacity: 0;
+  visibility: hidden;
+}
+.intro__logo-a {
+  font-family: var(--font-serif);
+  font-size: var(--s);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.intro__logo-b {
+  font-family: var(--font-title);
+  font-size: calc(var(--s) * 1.375);
+  letter-spacing: -0.01em;
+  color: var(--gold);
+}
+
+.intro__skip {
+  position: absolute;
+  z-index: 1;
+  right: var(--m);
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: var(--cream-soft);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.intro__skip:hover { color: var(--cream); }

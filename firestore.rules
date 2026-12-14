@@ -1,0 +1,44 @@
+rules_version = '2';
+
+// Inova Awards
+// - Qualquer pessoa pode CRIAR uma inscrição válida (o banco confere os valores).
+// - Só o admin logado pode LER, marcar como pago/pendente e APAGAR.
+// Se mudar o PRECO em public/config.js, mude também o 15 abaixo.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email == 'admin@example.com';
+    }
+
+    // Cartão: o preço mais a taxa repassada (o servidor confere o valor exato antes de cobrar).
+    function isCartao(d) {
+      return d.pagamento == 'Cartão' && d.total >= d.quantidade * 15 && d.total <= d.quantidade * 15 * 1.1;
+    }
+
+    function isValidNew(d) {
+      let campos = ['codigo', 'responsavel', 'telefone', 'quantidade', 'participantes', 'total',
+                    'pagamento', 'observacao', 'status', 'criadoEm'];
+      return d.keys().hasOnly(campos) && d.keys().hasAll(campos)
+        && d.codigo is string && d.codigo.matches('^[2-9A-HJKMNP-Z]{6}$')
+        && d.responsavel is string && d.responsavel.size() >= 3 && d.responsavel.size() <= 120
+        && d.telefone is string && d.telefone.size() >= 10 && d.telefone.size() <= 20
+        && d.quantidade is int && d.quantidade >= 1 && d.quantidade <= 10
+        && d.participantes is list && d.participantes.size() == d.quantidade
+        && d.participantes[0] == d.responsavel
+        && d.total is number && (d.total == d.quantidade * 15 || isCartao(d))
+        && d.pagamento in ['Pix', 'Dinheiro', 'Cartão']
+        && d.observacao is string && d.observacao.size() <= 500
+        && d.status == 'pendente'
+        && d.criadoEm == request.time;
+    }
+
+    match /inscricoes/{id} {
+      allow create: if isValidNew(request.resource.data);
+      allow read, delete: if isAdmin();
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['pendente', 'pago'];
+    }
+  }
+}

@@ -1,0 +1,568 @@
+/* ---------- Topo fixo: logo à esquerda, "Ingresso" e o menu à direita ----------
+   As cores trocam com a seção que passa embaixo (theme.js põe data-header no <html>). */
+.topbar {
+  --tb-fg: var(--ink);
+  --tb-line: var(--ink);
+  --tb-fill: transparent;
+  --tb-icon: var(--ink);
+  --focus: var(--ink);
+  position: fixed;
+  z-index: 50;
+  inset: 0 0 auto 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px var(--m);
+  color: var(--tb-fg);
+  pointer-events: none;
+  transition: color 300ms ease;
+}
+.topbar > * { pointer-events: auto; }
+html[data-header='dark'] .topbar {
+  --tb-fg: var(--cream);
+  --tb-line: var(--cream);
+  --tb-fill: var(--cream);
+  --tb-icon: var(--ink);
+  --focus: var(--gold);
+}
+.brand {
+  --brand: 19px;
+  display: grid;
+  justify-items: start;
+  padding-top: 4px;
+  color: inherit;
+  line-height: 0.84;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+/* AWARDS (serifa) e INOVA (grotesca) na mesma largura: 4,205em ÷ 3,03em, menos o respiro da Vorn. */
+.brand__a {
+  font-family: var(--font-serif);
+  font-size: var(--brand);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.brand__b {
+  font-family: var(--font-title);
+  font-size: calc(var(--brand) * 1.375);
+  letter-spacing: -0.01em;
+}
+.topbar__actions { display: flex; align-items: center; gap: 10px; }
+.topbar__cta { gap: 8px; padding: 0 16px; }
+@media (min-width: 900px) {
+  .topbar { padding-top: 16px; }
+  .brand { --brand: 26px; }
+  .topbar__cta { min-height: 60px; padding: 0 22px; font-size: 19px; }
+  .menu-btn { width: 60px; height: 60px; }
+}
+
+/* ---------- Capa: papel creme, linhas de contorno e o troféu grande no centro ---------- */
+.hero {
+  --lines: var(--lines-light);
+  --focus: var(--ink);
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 16px 12px;
+  padding: 76px var(--m) 20px;
+  background: var(--cream);
+  color: var(--ink);
+  overflow: clip;
+}
+.hero__stage {
+  position: relative;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  justify-self: center;
+  align-self: stretch;
+  height: 100%;
+  min-height: 300px;
+  aspect-ratio: 0.62;
+  max-width: 100%;
+}
+.hero__fallback,
+.hero__canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero__fallback img { width: 100%; height: 100%; object-fit: contain; }
+/* O canvas entra por cima do pôster quando o primeiro quadro fica pronto (mesmo enquadramento). */
+.hero__canvas { opacity: 0; transition: opacity 900ms var(--ease-out); }
+.hero__fallback { transition: opacity 900ms var(--ease-out); }
+.hero__stage.is-live .hero__canvas { opacity: 1; }
+.hero__stage.is-live .hero__fallback { opacity: 0; }
+.hero__card { grid-column: 1; grid-row: 2; z-index: 1; }
+.hero__lede {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: end;
+  z-index: 1;
+  max-width: 17ch;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.18;
+  text-align: right;
+  text-wrap: balance;
+}
+.hero__lede em { font-style: normal; font-weight: 700; }
+.countdown {
+  color: var(--cream-soft);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.countdown__sep { margin-inline: 0.1em; }
+@media (min-width: 900px) {
+  .hero {
+    height: 100svh;
+    min-height: 600px;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    padding: 92px var(--m) 28px;
+  }
+  .hero__stage { grid-column: 2; grid-row: 1; }
+  .hero__card { grid-column: 1; grid-row: 1; align-self: end; }
+  .hero__lede {
+    grid-column: 3;
+    grid-row: 1;
+    align-self: end;
+    max-width: 18ch;
+    font-size: clamp(20px, 1.7vw, 26px);
+  }
+}
+
+/* ---------- Letreiro escuro: duas linhas gigantes atrás de uma foto e a assinatura se escrevendo ---------- */
+.letreiro {
+  --lines: var(--lines-dark);
+  --row: clamp(54px, 8.2vw, 136px);
+  --photo-w: clamp(250px, 34vw, 600px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  padding-block: var(--section);
+  background: var(--graphite);
+  color: var(--cream);
+  overflow: clip;
+}
+.letreiro__stage {
+  display: grid;
+  grid-template-areas: 'stack';
+  justify-items: center;
+  align-items: start;
+  width: 100%;
+}
+.letreiro__stage > * { grid-area: stack; }
+.marquee__row { width: 100%; min-width: 0; }
+.marquee__row--serif { margin-top: calc(var(--photo-w) * 0.1); }
+.marquee__row--sans { margin-top: calc(var(--photo-w) * 0.1 + var(--row) * 0.9); }
+/* Parada (e centro do movimento): a faixa centrada na tela; a foto cobre o meio. */
+.marquee__track {
+  display: flex;
+  width: max-content;
+  font-size: var(--row);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  translate: calc(50vw - 50%) 0;
+}
+.marquee__item { padding-right: 0.3em; }
+.marquee__row--serif .marquee__track {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--gold);
+}
+.marquee__row--sans .marquee__track { font-family: var(--font-title); letter-spacing: -0.01em; }
+.letreiro__photo {
+  position: relative;
+  z-index: 1;
+  width: var(--photo-w);
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--graphite-2);
+}
+.letreiro__photo picture,
+.letreiro__photo img { width: 100%; height: 100%; }
+.letreiro__photo img {
+  object-fit: cover;
+  filter: grayscale(1) sepia(0.32) brightness(0.78) contrast(1.06);
+}
+.letreiro__sign {
+  position: relative;
+  z-index: 2;
+  width: calc(var(--photo-w) * 1.45);
+  max-width: 96vw;
+  height: auto;
+  margin-top: calc(var(--photo-w) * 0.22);
+  rotate: -5deg;
+  pointer-events: none;
+}
+.letreiro__note {
+  margin-top: clamp(96px, 16vw, 220px);
+  color: var(--cream-soft);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+/* Manifesto: caixa alta grande, palavras de destaque em serifa dourada. */
+.manifesto {
+  max-width: 11em;
+  margin-top: clamp(28px, 4vw, 56px);
+  padding-inline: var(--m);
+  font-family: var(--font-title);
+  font-size: clamp(40px, 7vw, 112px);
+  line-height: 0.96;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.manifesto em {
+  font-family: var(--font-serif);
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--gold);
+}
+
+/* ---------- Galeria: colagem espalhada, sem legendas; o fundo clareia do grafite até a areia ----------
+   Sem movimento (ou no celular): colagem vertical numa grade de 12 colunas. */
+.gallery {
+  --lines: var(--lines-dark);
+  padding: var(--section) var(--m);
+  background: var(--graphite-2);
+  color: var(--cream);
+}
+.gallery__canvas { max-width: 1240px; margin-inline: auto; }
+.gallery__title {
+  max-width: 10ch;
+  font-family: var(--font-serif);
+  font-size: clamp(40px, 5vw, 72px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+.gallery__title em { font-style: italic; color: var(--gold); }
+.gallery__list {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(32px, 7vw, 88px) var(--gap);
+  margin-top: clamp(40px, 6vw, 72px);
+}
+.gallery__item { grid-column: var(--col, 1 / -1); }
+.gallery__item img {
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+  background: rgb(244 240 230 / 0.05);
+}
+/* As fotos pequenas ficam desbotadas e ganham cor sob o mouse (ou no meio da tela, no celular). */
+.gallery__item[data-tone='muted'] img {
+  filter: grayscale(1) sepia(0.22) brightness(0.9);
+  opacity: 0.8;
+  transition: filter 700ms var(--ease-out), opacity 700ms var(--ease-out);
+}
+.gallery__item[data-tone='muted']:hover img,
+.gallery__item.is-lit img { filter: none; opacity: 1; }
+
+/* Desktop com movimento: a seção fica presa e a colagem anda de lado (motion.js põe .is-pinned).
+   Tudo medido em u, que acompanha a altura da tela: a composição é a mesma em qualquer janela. */
+.gallery.is-pinned {
+  --u: min(1svh, 0.62vw);
+  display: grid;
+  /* Coluna presa à largura da seção: com `auto` ela cresceria até a largura da colagem e a
+     janela (.gallery__viewport) ficaria do tamanho da colagem, sem nada para percorrer. */
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  height: 100svh;
+  padding: 0;
+  overflow: clip;
+}
+.gallery.is-pinned .gallery__viewport { width: 100%; overflow: clip; }
+.gallery.is-pinned .gallery__canvas {
+  position: relative;
+  width: calc(330 * var(--u));
+  height: calc(100 * var(--u));
+  max-width: none;
+  margin: 0;
+}
+.gallery.is-pinned .gallery__title {
+  position: absolute;
+  left: calc(10 * var(--u));
+  top: calc(13 * var(--u));
+  font-size: calc(6.4 * var(--u));
+}
+.gallery.is-pinned .gallery__list { position: absolute; inset: 0; display: block; margin: 0; }
+.gallery.is-pinned .gallery__item {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+}
+.gallery.is-pinned .gallery__item img { width: auto; height: calc(var(--h) * var(--u)); }
+
+/* ---------- Dress code: "ELAS / ELES" no dourado, com o rabisco "black tie (se quiser)" atrás ----------
+   Como "Partners & campaigns" do site de referência (palavras em duas fontes e o rabisco enorme
+   passando atrás) com as fotos recortadas em volta, como em "World Drivers' Champion".
+   No celular, tudo empilhado na mesma ordem. */
+.dress {
+  --word: clamp(84px, 12.5vw, 200px);
+  position: relative;
+  padding: var(--section) var(--m);
+  overflow: clip;
+  background: var(--gold);
+  color: var(--on-gold);
+}
+.dress__head { display: grid; justify-items: start; gap: 16px; }
+.dress__label {
+  font-family: var(--font-text);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.dress__lede {
+  max-width: 15ch;
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 3.8vw, 58px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.dress__stage {
+  position: relative;
+  display: grid;
+  gap: clamp(64px, 12vw, 112px);
+  margin-top: clamp(40px, 6vw, 88px);
+}
+/* O rabisco (tinta, com o risco seco do pincel em dourado): atrás das palavras. No celular entra no
+   fluxo, logo acima de "ELAS", e a palavra cobre a parte de baixo dele. */
+.dress__scribble {
+  position: relative;
+  z-index: 0;
+  width: 106%;
+  max-width: none;
+  height: auto;
+  margin: 0 -3% calc(var(--word) * -0.55);
+  rotate: -6deg;
+  pointer-events: none;
+}
+.dress__col { position: relative; z-index: 1; display: grid; justify-items: start; gap: 18px; }
+.dress__word {
+  font-size: var(--word);
+  font-weight: 400;
+  line-height: 0.84;
+  text-transform: uppercase;
+  /* Uma borda dourada por baixo das letras separa a palavra do rabisco que passa atrás. */
+  text-shadow:
+    0.035em 0 var(--gold), -0.035em 0 var(--gold), 0 0.035em var(--gold), 0 -0.035em var(--gold),
+    0.025em 0.025em var(--gold), -0.025em 0.025em var(--gold), 0.025em -0.025em var(--gold), -0.025em -0.025em var(--gold);
+}
+.dress__word--elas { font-family: var(--font-title); letter-spacing: -0.02em; }
+.dress__word--eles { font-family: var(--font-serif); font-style: italic; letter-spacing: -0.035em; }
+.dress__photo {
+  display: block;
+  width: 84%;
+  aspect-ratio: 4 / 5;
+  margin-top: 6px;
+  overflow: clip;
+  background: var(--ink);
+}
+.dress__photo img { width: 100%; height: 100%; object-fit: cover; }
+.dress__col--elas .dress__photo { justify-self: end; }
+.dress__col--eles .dress__photo { width: 72%; }
+.dress__line { max-width: 24ch; font-size: var(--fs-body); line-height: 1.4; }
+.dress__col--elas .dress__line { justify-self: end; width: 84%; }
+.dress__foot {
+  max-width: 24ch;
+  margin-top: clamp(72px, 10vw, 144px);
+  font-family: var(--font-serif);
+  font-size: var(--fs-mid);
+  font-style: italic;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+@media (min-width: 900px) {
+  .dress__stage {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    margin-top: clamp(64px, 7vw, 112px);
+  }
+  /* No desktop o rabisco atravessa as duas colunas logo abaixo das palavras, passando por trás da
+     base delas (mais para cima, ele some atrás das letras grandes e não se lê). */
+  .dress__scribble {
+    position: absolute;
+    top: calc(var(--word) * 0.3);
+    left: 3%;
+    width: 94%;
+    margin: 0;
+    rotate: -5deg;
+  }
+  /* Cada foto fica sob a sua palavra, e a linha dela vem ao lado, no meio da página:
+     "ELAS" com a foto à esquerda e a linha embaixo, à direita; "ELES" mais baixo, espelhado. */
+  .dress__col { grid-template-columns: 62fr 38fr; column-gap: var(--gap); align-content: start; }
+  .dress__word { grid-column: 1 / -1; }
+  .dress__col--elas { grid-column: 1 / 7; }
+  .dress__col--elas .dress__photo { grid-column: 1; width: 100%; margin-top: calc(var(--word) * 1.5); }
+  .dress__col--elas .dress__line { grid-column: 2; align-self: end; justify-self: start; width: auto; }
+  .dress__col--eles { grid-column: 7 / 13; grid-template-columns: 44fr 56fr; }
+  .dress__col--eles .dress__word { justify-self: end; }
+  .dress__col--eles .dress__photo { grid-area: 2 / 2; width: 100%; margin-top: calc(var(--word) * 1.5 + 160px); }
+  .dress__col--eles .dress__line {
+    grid-area: 2 / 1;
+    align-self: start;
+    justify-self: end;
+    margin-top: calc(var(--word) * 1.5 + 160px);
+    text-align: right;
+  }
+  .dress__foot { margin-inline: auto; text-align: center; }
+}
+
+/* ---------- Antes de se inscrever: a grade de canhotos, como a dos capacetes do site de referência ----------
+   Celular: uma coluna. A partir de 640 px, duas colunas; a partir de 1200 px, quatro. As colunas pares
+   descem meio card (desencontradas) e todos os cards têm a altura do mais alto; as fotos preenchem. */
+.faq {
+  padding: var(--section) var(--m);
+  background: var(--ink);
+  color: var(--cream);
+}
+.faq__grid {
+  display: grid;
+  gap: var(--gap);
+  margin-top: clamp(48px, 6vw, 88px);
+}
+.faq__q {
+  padding: 22px 22px 26px;
+  font-size: clamp(22px, 1.9vw, 28px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+.faq__a {
+  flex-grow: 1;
+  padding: 22px 22px 24px;
+  color: var(--cream-soft);
+  line-height: 1.5;
+}
+.faq__a a { color: var(--gold); }
+/* A foto fica fora da conta da altura (absoluta): no celular, 4:3; na grade, o que sobra acima do rótulo. */
+.faq__pic { display: block; aspect-ratio: 4 / 3; }
+.faq__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.faq__tag {
+  padding: 15px 18px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-align: right;
+  text-transform: uppercase;
+}
+.faq__tag b { font-weight: 600; color: var(--gold); }
+@media (min-width: 640px) {
+  .faq__grid {
+    --stagger: clamp(64px, 9.6vw, 140px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    padding-bottom: var(--stagger);
+  }
+  .faq__card:nth-child(2n) { translate: 0 var(--stagger); }
+  .faq__q { min-height: calc(2em + 48px); } /* duas linhas: o picote fica na mesma altura em todos */
+  .faq__pic { flex: 1 1 0; min-height: 160px; aspect-ratio: auto; }
+}
+@media (min-width: 1200px) {
+  .faq__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* ---------- Como funciona: três canhotos em escada, descendo até o botão ---------- */
+.steps {
+  padding: calc(var(--section) * 0.5) var(--m) var(--section);
+  background: var(--ink);
+  color: var(--cream);
+}
+.steps__list {
+  display: grid;
+  gap: var(--gap);
+  margin-top: clamp(48px, 6vw, 88px);
+}
+.steps__head { display: grid; justify-items: start; gap: 18px; padding: 22px 22px 24px; }
+.steps__num {
+  font-family: var(--font-serif);
+  font-size: clamp(64px, 6.4vw, 104px);
+  font-style: italic;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  color: var(--gold);
+}
+.steps__name { font-size: clamp(22px, 1.9vw, 28px); line-height: 1; text-transform: uppercase; }
+.steps__text {
+  flex-grow: 1;
+  padding: 22px 22px 24px;
+  color: var(--cream-soft);
+  line-height: 1.5;
+}
+@media (min-width: 900px) {
+  .steps__list {
+    --step: clamp(48px, 6vw, 96px);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-bottom: calc(2 * var(--step));
+  }
+  .steps__card:nth-child(2) { translate: 0 var(--step); }
+  .steps__card:nth-child(3) { translate: 0 calc(2 * var(--step)); }
+}
+
+/* ---------- Local: creme com as linhas de contorno (lembram um mapa), o nome gigante e o alfinete ---------- */
+.local {
+  --lines: var(--lines-light);
+  --duo-accent: var(--ink);
+  padding: var(--section) var(--m);
+  background: var(--cream);
+  color: var(--ink);
+}
+.local__label {
+  font-family: var(--font-text);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.local__name { margin-top: 20px; font-size: clamp(44px, 9.4vw, 156px); }
+/* O alfinete fica cravado logo depois de "Tupã", com a ponta na linha de base, em qualquer largura. */
+.local__pin {
+  display: inline-block;
+  width: 0.54em;
+  height: auto;
+  margin-left: 0.12em;
+  vertical-align: -0.04em;
+  color: var(--ink);
+}
+.local__info {
+  display: grid;
+  gap: 8px;
+  margin-top: clamp(40px, 6vw, 88px);
+  font-size: var(--fs-mid);
+  line-height: 1.2;
+}
+.local__addr { text-wrap: balance; }
+.local__when { color: #57524a; }
+.local__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+.local__wa { flex-basis: 100%; margin-top: 6px; font-weight: 600; }
+@media (min-width: 900px) {
+  .local {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    align-items: end;
+  }
+  .local__label, .local__name { grid-column: 1 / -1; }
+  .local__info { grid-column: 1 / 8; }
+  .local__actions { grid-column: 8 / 13; justify-content: flex-end; }
+  .local__wa { text-align: right; }
+}

@@ -1,0 +1,228 @@
+/* ---------- Inscrição e confirmação: tudo numa tela só, sem rolar enquanto preenche ---------- */
+.insc, .confirmacao {
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  padding: clamp(88px, 12svh, 120px) var(--m) clamp(20px, 4svh, 48px);
+  scroll-margin-top: 0;
+}
+.insc__wrap, .conf { width: 100%; max-width: 1240px; margin-inline: auto; }
+
+.insc__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: clamp(14px, 3svh, 32px); }
+.insc__title {
+  font-family: var(--font-title);
+  font-size: clamp(30px, 4.6vw, 64px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.insc__lede { font-family: var(--font-serif); font-style: italic; font-size: var(--fs-mid); color: var(--gold); }
+.insc__closed { display: none; font-family: var(--font-serif); font-size: var(--fs-mid); }
+.is-closed .insc__closed { display: block; }
+.is-closed .insc__body { display: none; }
+
+.insc__body { display: grid; gap: clamp(16px, 3svh, 32px); align-items: center; }
+@media (min-width: 960px) { .insc__body { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(32px, 6vw, 96px); } }
+
+/* Campos mais enxutos: rótulo pequeno em cima, nada de dica embaixo. */
+.form .field { margin-bottom: 0; gap: 6px; }
+.form .field__label { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cream-soft); }
+.form .field__input { min-height: 52px; }
+.form .field__error { margin: 0; }
+.form .names { display: grid; gap: 12px; margin: 0 0 14px; }
+
+.form__opts { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+.form .pay { margin: 0; flex: 1 1 220px; max-width: 320px; }
+.form .pay > legend { margin-bottom: 6px; }
+.form .pay__options { gap: 8px; }
+.form .choice { padding: 0 16px; min-height: 52px; align-content: center; text-align: center; }
+.form__foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 14px; border-top: 1px solid var(--lines-dark); }
+.form .total { margin: 0; padding: 0; display: grid; gap: 0; }
+.form .total__label { font-size: var(--fs-small); color: var(--cream-soft); }
+.form .total__value { font-family: var(--font-title); font-size: var(--fs-mid); font-weight: 400; color: var(--gold); }
+.form__foot .btn { flex: 1 1 200px; }
+.form__error { margin: 0 0 12px; }
+
+/* ---------- O ingresso: ouro, meias-luas na picote, nome em serifa e código de barras no canhoto ---------- */
+.ticket {
+  --stub: clamp(96px, 11vw, 124px);
+  --notch: 15px;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--stub);
+  width: 100%;
+  min-height: clamp(150px, 26svh, 300px);
+  border-radius: 18px;
+  color: var(--on-gold);
+  background:
+    repeating-radial-gradient(circle at 18% 130%, transparent 0 22px, rgb(21 18 11 / 0.07) 22px 23px),
+    linear-gradient(135deg, #ffd962 0%, var(--gold) 45%, #e0a92f 100%);
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at calc(100% - var(--stub)) 0, #0000 97%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--notch) at calc(100% - var(--stub)) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
+  mask:
+    radial-gradient(circle var(--notch) at calc(100% - var(--stub)) 0, #0000 97%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--notch) at calc(100% - var(--stub)) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
+  rotate: -1.5deg;
+  filter: drop-shadow(0 18px 36px rgb(0 0 0 / 0.45));
+  transition: rotate var(--dur) var(--ease-out);
+}
+.ticket:hover { rotate: 0deg; }
+.ticket::before { /* filete fino por dentro, como nos ingressos impressos */
+  content: '';
+  position: absolute;
+  inset: 9px calc(var(--stub) + 9px) 9px 9px;
+  border: 1.5px solid rgb(21 18 11 / 0.4);
+  border-radius: 11px;
+  pointer-events: none;
+}
+.ticket__main { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: clamp(20px, 3.2svh, 32px) clamp(20px, 2.4vw, 32px); }
+.ticket__brand { font-family: var(--font-title); font-size: 15px; letter-spacing: 0.2em; text-transform: uppercase; }
+.ticket__brand b { font-weight: 400; }
+.ticket__kind { font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.75; }
+.ticket__name {
+  margin: auto 0;
+  padding: 6px 0;
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 4.4vw, 62px);
+  font-style: italic;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+.ticket__when { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.ticket__stub {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  gap: 10px;
+  padding: 22px 12px;
+  border-left: 2px dashed rgb(21 18 11 / 0.45);
+}
+.ticket__bars {
+  width: 70%;
+  background: repeating-linear-gradient(90deg, var(--on-gold) 0 2px, transparent 2px 5px, var(--on-gold) 5px 6px, transparent 6px 9px, var(--on-gold) 9px 12px, transparent 12px 14px);
+  opacity: 0.85;
+}
+.ticket__count { font-size: 12px; font-weight: 700; text-align: center; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.ticket__count strong { font-family: var(--font-title); font-weight: 400; font-size: 19px; }
+
+/* Ingresso da confirmação: a lista de dados no lugar do nome grande. */
+.ticket--done { min-height: 0; }
+.confirmacao__list { display: grid; gap: 10px; margin-top: 8px; }
+.confirmacao__row { display: grid; gap: 1px; }
+.confirmacao__row dt { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.65; }
+.confirmacao__row dd { font-family: var(--font-serif); font-style: italic; font-size: clamp(20px, 2vw, 26px); line-height: 1.1; overflow-wrap: anywhere; }
+.ticket__stamp {
+  display: none;
+  position: absolute;
+  left: calc((100% - var(--stub)) * 0.5);
+  top: 50%;
+  translate: -50% -50%;
+  rotate: -14deg;
+  padding: 4px 18px;
+  border: 4px solid #176b3a;
+  border-radius: 8px;
+  color: #176b3a;
+  font-family: var(--font-title);
+  font-size: clamp(34px, 4vw, 54px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgb(255 255 255 / 0.18);
+}
+.is-paid .ticket__stamp { display: block; }
+
+/* ---------- Confirmação ---------- */
+.conf { display: grid; gap: clamp(20px, 4svh, 40px); align-items: center; }
+@media (min-width: 960px) { .conf { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(32px, 6vw, 96px); } }
+.confirmacao__title {
+  max-width: 14ch;
+  margin-bottom: clamp(16px, 3svh, 32px);
+  font-family: var(--font-title);
+  font-size: clamp(30px, 4.2vw, 58px);
+  font-weight: 400;
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+.confirmacao__title .duo__b { text-transform: none; }
+.confirmacao__title:focus { outline: none; }
+.conf__right { display: grid; gap: 12px; justify-items: stretch; max-width: 30rem; }
+.conf__new { justify-self: start; padding: 10px 0; border: 0; background: none; color: var(--cream-soft); font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.conf__new:hover { color: var(--cream); }
+.is-paid .conf { grid-template-columns: minmax(0, 36rem); justify-content: center; text-align: center; }
+.is-paid .conf__right { justify-items: center; }
+.is-paid .conf__new { justify-self: center; }
+.is-paid #conf-payment, .is-paid .conf__paid { display: none; }
+.is-paid .confirmacao__title { max-width: none; }
+
+/* Pagamento compacto: valor, QR e dois botões. */
+.conf .payment { gap: 12px; padding: clamp(16px, 2.6svh, 28px); border-radius: var(--r-md); background: var(--graphite); max-width: none; }
+.conf .payment__title { font-family: var(--font-text); font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cream-soft); }
+.conf .payment__amount { font-family: var(--font-title); font-size: clamp(32px, 4vw, 52px); font-weight: 400; color: var(--gold); }
+.conf .payment__note { font-size: var(--fs-small); }
+.conf .payment__qr { width: clamp(130px, 22svh, 210px); padding: 10px; border-radius: 8px; }
+.conf .payment__status { min-height: 0; }
+.conf .payment__status:empty { display: none; }
+.conf__paid { background: transparent; color: var(--cream); box-shadow: inset 0 0 0 2px var(--gold); }
+.conf__paid:hover { background: var(--gold); color: var(--on-gold); }
+.conf__tickets { display: grid; gap: 8px; }
+.conf__ticket { min-height: 46px; padding: 0 16px; border: 0; border-radius: 8px; background: var(--graphite); color: var(--cream); font: inherit; font-weight: 600; text-align: left; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.conf__ticket:hover { background: var(--graphite-2); }
+.is-paid .conf__tickets { justify-items: center; }
+
+/* Confirmação no celular: nada passa da largura da tela, o ingresso é compacto e os botões ficam centralizados. */
+.conf { grid-template-columns: minmax(0, 1fr); }
+.conf__left, .conf__right, .conf .payment { min-width: 0; }
+.conf__right { width: 100%; justify-items: stretch; }
+.conf__ticket, .conf__paid { width: 100%; justify-content: center; text-align: center; }
+.conf__new { justify-self: center; }
+.conf .payment__qr { max-width: 100%; }
+@media (max-width: 899px) {
+  .ticket--done { --stub: 84px; --notch: 11px; min-height: 0; }
+  .ticket--done .ticket__main { gap: 2px; padding: 18px 16px 16px 20px; }
+  .ticket--done .ticket__brand { font-size: 13px; }
+  .ticket--done .confirmacao__list { gap: 6px; margin-top: 4px; }
+  .ticket--done .confirmacao__row dt { font-size: 10px; }
+  .ticket--done .confirmacao__row dd { font-size: 17px; }
+  .ticket--done .ticket__stub { padding: 14px 8px; }
+  .ticket--done .ticket__count strong { font-size: 15px; }
+  .conf .payment { padding: 16px; }
+  .conf .payment__qr { width: 170px; }
+}
+.insc, .confirmacao { grid-template-columns: minmax(0, 1fr); }
+.conf__ticket { max-width: 100%; }
+.conf__right, .conf__tickets { grid-template-columns: minmax(0, 1fr); }
+.conf .payment { grid-template-columns: minmax(0, 1fr); }
+.conf .payment .btn { width: 100%; max-width: 100%; box-sizing: border-box; }
+.conf .payment__qr { justify-self: center; }
+
+/* Ingresso da confirmação: "n ingressos" no alto, nomes em destaque (serifa inclinada, como no "Garanta seu lugar"),
+   e pagamento e código na mesma linha, o código colado à direita. */
+.conf__count { font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.8; }
+.ticket--done .confirmacao__list { display: grid; grid-template-columns: 1fr auto; gap: 14px 16px; margin-top: 6px; }
+.ticket--done .confirmacao__row--names { grid-column: 1 / -1; }
+.ticket--done .confirmacao__row--names dd {
+  font-size: clamp(28px, 3.2vw, 46px);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+.ticket--done .confirmacao__row--code { text-align: right; }
+.ticket--done .confirmacao__row--pay dd, .ticket--done .confirmacao__row--code dd { font-size: clamp(20px, 2vw, 26px); }
+@media (max-width: 899px) {
+  .ticket--done .confirmacao__row--names dd { font-size: 28px; }
+  .ticket--done .confirmacao__row--pay dd, .ticket--done .confirmacao__row--code dd { font-size: 19px; }
+}
+
+/* "Garanta seu lugar": nome principal, os nomes extras logo abaixo, depois WhatsApp com a quantidade ao lado,
+   e o pagamento na largura toda (Pix e Dinheiro lado a lado, até a borda direita). */
+.form .names { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 0 0 12px; }
+.form__row2 { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+.form__row2 .field--tel { flex: 1 1 0; min-width: 0; }
+.form__row2 .field--qty { flex: none; }
+.form__row2 .stepper__btn { width: 48px; height: 52px; }
+.form__row2 .stepper__value { min-width: 44px; }
+.form .pay { flex: none; width: 100%; max-width: none; margin: 0 0 14px; }
+.form .pay__options { grid-template-columns: 1fr 1fr; }
+
+.form__demo { margin: 0 0 var(--gap); padding: 10px 14px; border: 1px dashed var(--cream-soft); border-radius: var(--r-sm); color: var(--cream-soft); font-size: var(--fs-small); }
